@@ -4,6 +4,7 @@ from pathlib import Path
 from analyzer.models import Bottleneck
 from analyzer.models import FunctionProfile, FunctionTimingStats
 from analyzer.models import QueryAnalysisResult, SQLBottleneck
+from analyzer.models import PerformanceReport
 
 
 def save_profile_report(
@@ -67,3 +68,21 @@ def save_sql_bottleneck_report(
 
     with path.open("w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
+
+def save_performance_report(
+    report: PerformanceReport,
+    filepath: str
+) -> None:
+
+    path = Path(filepath)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    data = asdict(report)
+
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(
+            data,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )

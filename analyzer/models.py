@@ -93,3 +93,26 @@ class SQLBottleneck:
     severity: str
     description: str
     recommendation: str
+
+@dataclass
+class PerformanceIssue:
+    source: str
+    target: str
+    issue_type: str
+    severity: str
+    description: str
+    recommendation: str
+
+
+@dataclass
+class PerformanceReport:
+    created_at: str
+    base_url: str
+    requests_per_endpoint: int
+    concurrency: int
+    iterations: int
+    load_results: list[LoadTestResult]
+    function_profiles: list[FunctionProfile]
+    timing_stats: list[FunctionTimingStats]
+    sql_results: list[QueryAnalysisResult]
+    issues: list[PerformanceIssue]

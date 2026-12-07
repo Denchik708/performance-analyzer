@@ -16,6 +16,8 @@ async def run_analytics() -> None:
         await repository.get_summary()
         await repository.get_top_products(limit=10)
         await repository.get_top_users(limit=10)
+        await repository.get_sales_by_category()
+        await repository.get_daily_sales()
 
 
 def main() -> None:

@@ -1,4 +1,6 @@
 from analyzer.models import FunctionTimingStats, Bottleneck
+from analyzer.models import LoadTestResult, PerformanceIssue
+from analyzer.models import SQLBottleneck
 
 
 def detect_bottlenecks(
@@ -75,3 +77,108 @@ def detect_bottlenecks(
             ))
 
     return bottlenecks
+
+def detect_http_bottlenecks(
+    results: list[LoadTestResult],
+    average_threshold: float = 500.0,
+    p95_threshold: float = 1000.0,
+    error_rate_threshold: float = 1.0
+) -> list[PerformanceIssue]:
+
+    issues = []
+
+    for result in results:
+
+        if result.average_latency >= average_threshold:
+            issues.append(PerformanceIssue(
+                source="HTTP",
+                target=result.url,
+                issue_type="slow_endpoint",
+                severity="high",
+                description=(
+                    f"Average latency: "
+                    f"{result.average_latency:.2f} ms "
+                    f"(threshold: {average_threshold} ms)"
+                ),
+                recommendation=(
+                    "Analyze endpoint logic and database queries."
+                )
+            ))
+
+        if result.p95 >= p95_threshold:
+            issues.append(PerformanceIssue(
+                source="HTTP",
+                target=result.url,
+                issue_type="high_p95_latency",
+                severity="medium",
+                description=(
+                    f"P95 latency: {result.p95:.2f} ms "
+                    f"(threshold: {p95_threshold} ms)"
+                ),
+                recommendation=(
+                    "Investigate slow requests, connection pools "
+                    "and resource contention."
+                )
+            ))
+
+        if (
+            result.failed_requests > 0
+            and result.error_rate >= error_rate_threshold
+        ):
+            issues.append(PerformanceIssue(
+                source="HTTP",
+                target=result.url,
+                issue_type="high_error_rate",
+                severity="high",
+                description=(
+                    f"Error rate: {result.error_rate:.2f}% "
+                    f"(threshold: {error_rate_threshold}%)"
+                ),
+                recommendation=(
+                    "Check application logs, HTTP status codes "
+                    "and request timeouts."
+                )
+            ))
+
+    return issues
+
+def combine_bottlenecks(
+    http_issues: list[PerformanceIssue],
+    python_issues: list[Bottleneck],
+    sql_issues: list[SQLBottleneck]
+) -> list[PerformanceIssue]:
+
+    issues = list(http_issues)
+
+    for item in python_issues:
+        issues.append(PerformanceIssue(
+            source="Python",
+            target=item.function_name,
+            issue_type=item.issue_type,
+            severity=item.severity,
+            description=item.description,
+            recommendation=item.recommendation
+        ))
+
+    for item in sql_issues:
+        issues.append(PerformanceIssue(
+            source="SQL",
+            target=item.query_name,
+            issue_type=item.issue_type,
+            severity=item.severity,
+            description=(
+                f"{item.node_type}: {item.description}"
+            ),
+            recommendation=item.recommendation
+        ))
+
+    severity_order = {
+        "high": 0,
+        "medium": 1,
+        "low": 2
+    }
+
+    return sorted(
+        issues,
+        key=lambda item: severity_order.get(item.severity, 3)
+    )
