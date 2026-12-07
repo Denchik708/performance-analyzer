@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from sqlalchemy import select, func, desc, RowMapping
 from app.models import Product, Order, User
 from app.models.order import CheckStatus
+from analyzer.timing import measure_time
 
 
 
@@ -11,6 +12,7 @@ class AnalyticsRepository:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
 
+    @measure_time
     async def get_summary(self) -> dict[str, int | Decimal]:
         query = (
             select(
@@ -23,6 +25,7 @@ class AnalyticsRepository:
         result = await self.session.execute(query)
         return dict(result.mappings().one())
 
+    @measure_time
     async def get_top_products(self, limit: int = 10) -> Sequence[RowMapping]:
         query = (select(Product.id.label("product_id"),
         Product.name.label('product_name'),
@@ -37,6 +40,7 @@ class AnalyticsRepository:
         result = await self.session.execute(query)
         return result.mappings().all()
 
+    @measure_time
     async def get_top_users(self, limit: int = 10) -> Sequence[RowMapping]:
         query = (select(User.id.label("user_id"),
         User.name.label('user_name'),
@@ -51,6 +55,7 @@ class AnalyticsRepository:
         result = await self.session.execute(query)
         return result.mappings().all()
 
+    @measure_time
     async def get_sales_by_category(self) -> Sequence[RowMapping]:
         query = (select(Product.category.label("category"),
         func.count(Order.id).label("total_orders"),
@@ -64,6 +69,7 @@ class AnalyticsRepository:
         result = await self.session.execute(query)
         return result.mappings().all()
 
+    @measure_time
     async def get_daily_sales(self) -> Sequence[RowMapping]:
         query = (
             select(
