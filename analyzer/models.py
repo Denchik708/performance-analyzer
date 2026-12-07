@@ -116,3 +116,14 @@ class PerformanceReport:
     timing_stats: list[FunctionTimingStats]
     sql_results: list[QueryAnalysisResult]
     issues: list[PerformanceIssue]
+
+@dataclass
+class MetricComparison:
+    source: str
+    target: str
+    metric: str
+    unit: str
+    before: float
+    after: float
+    improvement_percent: float | None
+    status: str

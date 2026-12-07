@@ -1,5 +1,5 @@
 from decimal import Decimal
-from sqlalchemy import String, Text, Numeric, DateTime, func, CheckConstraint
+from sqlalchemy import String, Text, Numeric, DateTime, func, CheckConstraint, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import datetime
 from app.core.database import Base
@@ -20,6 +20,11 @@ class Product(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),server_default=func.now(),
     nullable=False)
 
-    __table_args__ = (CheckConstraint('price > 0', name="ck_products_price_positive"),)
+    __table_args__ = (CheckConstraint('price > 0', name="ck_products_price_positive"),
+                      Index(
+                          "ix_products_category",
+                          "category"
+                      ),
+                      )
 
     orders: Mapped[list["Order"]] = relationship(back_populates="product")

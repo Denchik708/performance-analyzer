@@ -8,7 +8,8 @@ from sqlalchemy import (
     Numeric,
     String,
     DateTime,
-    func
+    func,
+    Index
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -39,8 +40,25 @@ class Order(Base):
 
     __table_args__ = (CheckConstraint('quantity > 0', name='order_quantity'),
                       CheckConstraint('total_price > 0', name='order_total_price'),
-                      CheckConstraint("status IN ('pending', 'completed', 'cancelled')",
-                      name="ck_orders_status_valid"))
+                      Index(
+                          "ix_orders_user_id",
+                          "user_id"
+                      ),
+                      Index(
+                          "ix_orders_product_id",
+                          "product_id"
+                      ),
+                      Index(
+                          "ix_orders_status_created_at",
+                          "status",
+                          "created_at"
+                      ),
+                      Index(
+                          "ix_orders_status_user_id",
+                          "status",
+                          "user_id"
+                      ),
+                      )
 
     user: Mapped['User'] = relationship(back_populates="orders")
     product: Mapped['Product'] = relationship(back_populates="orders")
