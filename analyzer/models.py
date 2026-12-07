@@ -58,3 +58,38 @@ class Bottleneck:
     severity: str
     description: str
     recommendation: str
+
+@dataclass
+class QueryPlanNode:
+    node_type: str
+    relation_name: str | None
+    index_name: str | None
+    actual_rows: int
+    actual_loops: int
+    actual_total_time: float
+    planned_rows: int
+    rows_removed_by_filter: int
+    shared_hit_blocks: int
+    shared_read_blocks: int
+    sort_method: str | None
+    sort_space_type: str | None
+
+
+@dataclass
+class QueryAnalysisResult:
+    query_name: str
+    query: str
+    planning_time: float
+    execution_time: float
+    nodes: list[QueryPlanNode]
+    execution_plan: dict
+
+
+@dataclass
+class SQLBottleneck:
+    query_name: str
+    node_type: str
+    issue_type: str
+    severity: str
+    description: str
+    recommendation: str
