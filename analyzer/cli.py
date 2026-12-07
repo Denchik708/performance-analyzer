@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from analyzer.models import PerformanceReport
 
 from analyzer.performance_analyzer import run_full_analysis
-from analyzer.reporter import save_performance_report
+from analyzer.report_generator import generate_all_reports
 
 
 def parse_args() -> argparse.Namespace:
@@ -141,16 +141,25 @@ async def main() -> None:
         "%Y%m%d_%H%M%S_%f"
     )
 
-    filepath = Path(args.output) / (
-        f"performance_report_{timestamp}.json"
+    output_directory = Path(args.output) / (
+        f"report_{timestamp}"
     )
 
-    save_performance_report(
+    generate_all_reports(
         report,
-        str(filepath)
+        str(output_directory)
     )
 
-    print(f"\nReport saved: {filepath}")
+    print("\n--- Generated reports ---")
+
+    print(
+        f"JSON: "
+        f"{output_directory / 'performance_report.json'}"
+    )
+
+    print(f"CSV: {output_directory / 'csv'}")
+    print(f"Charts: {output_directory / 'charts'}")
+    print(f"HTML: {output_directory / 'report.html'}")
 
 
 if __name__ == "__main__":
