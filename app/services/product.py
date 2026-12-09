@@ -1,5 +1,6 @@
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.exceptions import ProductNotFoundError
 from app.models import Product
 from app.repositories.product import ProductRepository
@@ -13,8 +14,12 @@ class ProductService:
 
     async def create_product(self, data: ProductCreate) -> Product:
         try:
-            product = await self.repository.create(name=data.name, description=data.description, price=data.price,
-                                                   category=data.category)
+            product = await self.repository.create(
+                name=data.name,
+                description=data.description,
+                price=data.price,
+                category=data.category,
+            )
             await self.session.commit()
         except IntegrityError:
             await self.session.rollback()
@@ -27,5 +32,9 @@ class ProductService:
             raise ProductNotFoundError()
         return product
 
-    async def get_products(self, limit: int = 100, offset: int = 0, category: str | None = None) -> list[Product]:
-        return await self.repository.get_all(limit=limit, offset=offset, category=category)
+    async def get_products(
+        self, limit: int = 100, offset: int = 0, category: str | None = None
+    ) -> list[Product]:
+        return await self.repository.get_all(
+            limit=limit, offset=offset, category=category
+        )

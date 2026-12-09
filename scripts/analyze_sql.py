@@ -2,19 +2,10 @@ import asyncio
 
 from sqlalchemy import text
 
-from app.core.database import async_session
-
+from analyzer.reporter import save_sql_analysis_report, save_sql_bottleneck_report
+from analyzer.sql_analyzer import analyze_query, detect_sql_bottlenecks
 from analyzer.sql_queries import ANALYTICS_QUERIES
-
-from analyzer.sql_analyzer import (
-    analyze_query,
-    detect_sql_bottlenecks
-)
-
-from analyzer.reporter import (
-    save_sql_analysis_report,
-    save_sql_bottleneck_report
-)
+from app.core.database import async_session
 
 
 async def main() -> None:
@@ -22,20 +13,13 @@ async def main() -> None:
     bottlenecks = []
 
     async with async_session() as session:
-        await session.execute(
-            text("SET TRANSACTION READ ONLY")
-        )
+        await session.execute(text("SET TRANSACTION READ ONLY"))
 
-        await session.execute(
-            text("SET LOCAL statement_timeout = '30s'")
-        )
+        await session.execute(text("SET LOCAL statement_timeout = '30s'"))
 
         for query_name, query in ANALYTICS_QUERIES.items():
-
             result = await analyze_query(
-                session=session,
-                query_name=query_name,
-                query=query
+                session=session, query_name=query_name, query=query
             )
 
             results.append(result)
@@ -46,15 +30,9 @@ async def main() -> None:
 
             print(f"\n--- {result.query_name} ---")
 
-            print(
-                f"Planning time: "
-                f"{result.planning_time:.2f} ms"
-            )
+            print(f"Planning time: {result.planning_time:.2f} ms")
 
-            print(
-                f"Execution time: "
-                f"{result.execution_time:.2f} ms"
-            )
+            print(f"Execution time: {result.execution_time:.2f} ms")
 
             print(f"Plan nodes: {len(result.nodes)}")
 
@@ -77,15 +55,9 @@ async def main() -> None:
         print(f"Description: {bottleneck.description}")
         print(f"Recommendation: {bottleneck.recommendation}")
 
-    save_sql_analysis_report(
-        results,
-        "reports/sql_analysis_report.json"
-    )
+    save_sql_analysis_report(results, "reports/sql_analysis_report.json")
 
-    save_sql_bottleneck_report(
-        bottlenecks,
-        "reports/sql_bottleneck_report.json"
-    )
+    save_sql_bottleneck_report(bottlenecks, "reports/sql_bottleneck_report.json")
 
     print("\nSQL reports successfully saved")
 

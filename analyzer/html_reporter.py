@@ -1,37 +1,25 @@
-from pathlib import Path
-from html import escape
 from collections import Counter
+from html import escape
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from analyzer.models import PerformanceReport
 
 
-def generate_html_report(
-    report: PerformanceReport,
-    output_dir: str
-) -> None:
+def generate_html_report(report: PerformanceReport, output_dir: str) -> None:
 
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
 
-    total_requests = sum(
-        item.total_requests
-        for item in report.load_results
-    )
+    total_requests = sum(item.total_requests for item in report.load_results)
 
-    successful_requests = sum(
-        item.successful_requests
-        for item in report.load_results
-    )
+    successful_requests = sum(item.successful_requests for item in report.load_results)
 
     success_rate = (
-        successful_requests / total_requests * 100
-        if total_requests > 0 else 0
+        successful_requests / total_requests * 100 if total_requests > 0 else 0
     )
 
-    severity_counts = Counter(
-        issue.severity for issue in report.issues
-    )
+    severity_counts = Counter(issue.severity for issue in report.issues)
 
     http_rows = "".join(
         f"""
@@ -536,7 +524,4 @@ def generate_html_report(
 
     filepath = directory / "report.html"
 
-    filepath.write_text(
-        html,
-        encoding="utf-8"
-    )
+    filepath.write_text(html, encoding="utf-8")

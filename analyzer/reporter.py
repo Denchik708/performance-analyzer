@@ -1,16 +1,18 @@
 import json
 from dataclasses import asdict
 from pathlib import Path
-from analyzer.models import Bottleneck
-from analyzer.models import FunctionProfile, FunctionTimingStats
-from analyzer.models import QueryAnalysisResult, SQLBottleneck
-from analyzer.models import PerformanceReport
+
+from analyzer.models import (
+    Bottleneck,
+    FunctionProfile,
+    FunctionTimingStats,
+    PerformanceReport,
+    QueryAnalysisResult,
+    SQLBottleneck,
+)
 
 
-def save_profile_report(
-    profiles: list[FunctionProfile],
-    filepath: str
-) -> None:
+def save_profile_report(profiles: list[FunctionProfile], filepath: str) -> None:
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -20,10 +22,7 @@ def save_profile_report(
         json.dump(data, file, indent=4, ensure_ascii=False)
 
 
-def save_timing_report(
-    stats: list[FunctionTimingStats],
-    filepath: str
-) -> None:
+def save_timing_report(stats: list[FunctionTimingStats], filepath: str) -> None:
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -32,10 +31,8 @@ def save_timing_report(
     with path.open("w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
 
-def save_bottleneck_report(
-    bottlenecks: list[Bottleneck],
-    filepath: str
-) -> None:
+
+def save_bottleneck_report(bottlenecks: list[Bottleneck], filepath: str) -> None:
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -44,10 +41,8 @@ def save_bottleneck_report(
     with path.open("w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
 
-def save_sql_analysis_report(
-    results: list[QueryAnalysisResult],
-    filepath: str
-) -> None:
+
+def save_sql_analysis_report(results: list[QueryAnalysisResult], filepath: str) -> None:
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -57,10 +52,7 @@ def save_sql_analysis_report(
         json.dump(data, file, indent=4, ensure_ascii=False)
 
 
-def save_sql_bottleneck_report(
-    bottlenecks: list[SQLBottleneck],
-    filepath: str
-) -> None:
+def save_sql_bottleneck_report(bottlenecks: list[SQLBottleneck], filepath: str) -> None:
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -69,10 +61,8 @@ def save_sql_bottleneck_report(
     with path.open("w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
 
-def save_performance_report(
-    report: PerformanceReport,
-    filepath: str
-) -> None:
+
+def save_performance_report(report: PerformanceReport, filepath: str) -> None:
 
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,9 +70,4 @@ def save_performance_report(
     data = asdict(report)
 
     with path.open("w", encoding="utf-8") as file:
-        json.dump(
-            data,
-            file,
-            indent=4,
-            ensure_ascii=False
-        )
+        json.dump(data, file, indent=4, ensure_ascii=False)

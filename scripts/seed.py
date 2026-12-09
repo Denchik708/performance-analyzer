@@ -1,15 +1,17 @@
 import asyncio
 import random
+from collections.abc import Sequence
+from datetime import timezone
 from decimal import Decimal
 from uuid import uuid4
-from datetime import timezone
-from collections.abc import Sequence
-from app.models.order import CheckStatus
+
 from faker import Faker
-from sqlalchemy import insert, select, Row
+from sqlalchemy import Row, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.database import async_session
-from app.models import User, Product, Order
+from app.models import Order, Product, User
+from app.models.order import CheckStatus
 
 fake = Faker()
 
@@ -21,7 +23,7 @@ categories = [
     "sports",
     "cosmetics",
     "food",
-    "toys"
+    "toys",
 ]
 
 
@@ -29,35 +31,31 @@ def generate_users(count: int) -> list[dict[str, str]]:
     users = []
 
     for _ in range(count):
-        users.append({
-            "name": fake.name(),
-            "email": f"user_{uuid4().hex}@example.com"
-        })
+        users.append({"name": fake.name(), "email": f"user_{uuid4().hex}@example.com"})
 
     return users
+
 
 def generate_products(count: int) -> list[dict[str, str | Decimal]]:
     products = []
 
     for _ in range(count):
-        products.append({
-            "name": fake.catch_phrase(),
-            "description": fake.text(max_nb_chars=200),
-            "price": fake.pydecimal(
-                left_digits=4,
-                right_digits=2,
-                positive=True,
-                min_value=1
-            ),
-            "category": random.choice(categories)
-        })
+        products.append(
+            {
+                "name": fake.catch_phrase(),
+                "description": fake.text(max_nb_chars=200),
+                "price": fake.pydecimal(
+                    left_digits=4, right_digits=2, positive=True, min_value=1
+                ),
+                "category": random.choice(categories),
+            }
+        )
 
     return products
 
+
 def generate_orders(
-    count: int,
-    user_ids: list[int],
-    products: Sequence[Row]
+    count: int, user_ids: list[int], products: Sequence[Row]
 ) -> list[dict]:
 
     orders = []
@@ -73,33 +71,29 @@ def generate_orders(
             [
                 CheckStatus.COMPLETED.value,
                 CheckStatus.PENDING.value,
-                CheckStatus.CANCELLED.value
+                CheckStatus.CANCELLED.value,
             ],
             weights=[70, 20, 10],
-            k=1
+            k=1,
         )[0]
 
-        orders.append({
-            "user_id": user_id,
-            "product_id": product_id,
-            "quantity": quantity,
-            "total_price": total_price,
-            "status": status,
-            "created_at": fake.date_time_between(
-                start_date="-1y",
-                end_date="now",
-                tzinfo=timezone.utc
-            )
-        })
+        orders.append(
+            {
+                "user_id": user_id,
+                "product_id": product_id,
+                "quantity": quantity,
+                "total_price": total_price,
+                "status": status,
+                "created_at": fake.date_time_between(
+                    start_date="-1y", end_date="now", tzinfo=timezone.utc
+                ),
+            }
+        )
 
     return orders
 
 
-async def seed_users(
-    session: AsyncSession,
-    count: int,
-    batch_size: int = 5000
-) -> None:
+async def seed_users(session: AsyncSession, count: int, batch_size: int = 5000) -> None:
 
     for start in range(0, count, batch_size):
         current_batch_size = min(batch_size, count - start)
@@ -111,10 +105,9 @@ async def seed_users(
 
         print(f"Users created: {start + current_batch_size}/{count}")
 
+
 async def seed_products(
-    session: AsyncSession,
-    count: int,
-    batch_size: int = 5000
+    session: AsyncSession, count: int, batch_size: int = 5000
 ) -> None:
 
     for start in range(0, count, batch_size):
@@ -127,18 +120,15 @@ async def seed_products(
 
         print(f"Products created: {start + current_batch_size}/{count}")
 
+
 async def seed_orders(
-    session: AsyncSession,
-    count: int,
-    batch_size: int = 5000
+    session: AsyncSession, count: int, batch_size: int = 5000
 ) -> None:
 
     result = await session.execute(select(User.id))
     user_ids = list(result.scalars().all())
 
-    result = await session.execute(
-        select(Product.id, Product.price)
-    )
+    result = await session.execute(select(Product.id, Product.price))
     products = result.all()
 
     if not user_ids or not products:
@@ -147,11 +137,7 @@ async def seed_orders(
     for start in range(0, count, batch_size):
         current_batch_size = min(batch_size, count - start)
 
-        orders = generate_orders(
-            current_batch_size,
-            user_ids,
-            products
-        )
+        orders = generate_orders(current_batch_size, user_ids, products)
 
         await session.execute(insert(Order), orders)
         await session.commit()

@@ -3,7 +3,6 @@ from time import perf_counter
 
 from analyzer.models import TimingResult
 
-
 timing_results: list[TimingResult] = []
 
 
@@ -22,18 +21,20 @@ def measure_time(func):
         finally:
             duration = (perf_counter() - start) * 1000
 
-            timing_results.append(TimingResult(
-                function_name=func.__qualname__,
-                duration=duration,
-                success=success
-            ))
+            timing_results.append(
+                TimingResult(
+                    function_name=func.__qualname__, duration=duration, success=success
+                )
+            )
 
             print(f"{func.__qualname__}: {duration:.2f} ms")
 
     return wrapper
 
+
 def get_timing_results() -> list[TimingResult]:
     return timing_results.copy()
+
 
 def clear_timing_results() -> None:
     timing_results.clear()

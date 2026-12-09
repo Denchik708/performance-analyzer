@@ -8,11 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from analyzer.models import MetricComparison
-
-from analyzer.visualizer import (
-    configure_style,
-    save_figure
-)
+from analyzer.visualizer import configure_style, save_figure
 
 
 def create_comparison_chart(
@@ -21,39 +17,24 @@ def create_comparison_chart(
     metric: str,
     title: str,
     xlabel: str,
-    filepath: Path
+    filepath: Path,
 ) -> None:
 
     results = [
-        item for item in comparisons
-        if item.source == source
-        and item.metric == metric
+        item for item in comparisons if item.source == source and item.metric == metric
     ]
 
-    results.sort(
-        key=lambda item: item.before,
-        reverse=True
-    )
+    results.sort(key=lambda item: item.before, reverse=True)
 
     if source == "HTTP":
-        labels = [
-            urlsplit(item.target).path
-            for item in results
-        ]
+        labels = [urlsplit(item.target).path for item in results]
 
     else:
-        labels = [
-            item.target.split(".")[-1]
-            for item in results
-        ]
+        labels = [item.target.split(".")[-1] for item in results]
 
-    before_values = [
-        item.before for item in results
-    ]
+    before_values = [item.before for item in results]
 
-    after_values = [
-        item.after for item in results
-    ]
+    after_values = [item.after for item in results]
 
     positions = list(range(len(labels)))
 
@@ -64,7 +45,7 @@ def create_comparison_chart(
         before_values,
         height=0.35,
         color="#9CA3AF",
-        label="Before"
+        label="Before",
     )
 
     ax.barh(
@@ -72,7 +53,7 @@ def create_comparison_chart(
         after_values,
         height=0.35,
         color="#3478F6",
-        label="After"
+        label="After",
     )
 
     ax.set_yticks(positions, labels)
@@ -87,8 +68,7 @@ def create_comparison_chart(
 
 
 def generate_comparison_charts(
-    comparisons: list[MetricComparison],
-    output_dir: str
+    comparisons: list[MetricComparison], output_dir: str
 ) -> None:
 
     configure_style()
@@ -102,45 +82,44 @@ def generate_comparison_charts(
             "average_latency",
             "HTTP latency: before and after",
             "Response time, ms",
-            "http_latency_comparison.png"
+            "http_latency_comparison.png",
         ),
         (
             "HTTP",
             "p95",
             "HTTP P95: before and after",
             "Response time, ms",
-            "http_p95_comparison.png"
+            "http_p95_comparison.png",
         ),
         (
             "HTTP",
             "rps",
             "Throughput: before and after",
             "Requests per second",
-            "http_rps_comparison.png"
+            "http_rps_comparison.png",
         ),
         (
             "Python",
             "average_duration",
             "Python execution: before and after",
             "Execution time, ms",
-            "python_comparison.png"
+            "python_comparison.png",
         ),
         (
             "SQL",
             "execution_time",
             "SQL execution: before and after",
             "Execution time, ms",
-            "sql_comparison.png"
-        )
+            "sql_comparison.png",
+        ),
     ]
 
     for source, metric, title, xlabel, filename in charts:
-
         create_comparison_chart(
             comparisons=comparisons,
             source=source,
             metric=metric,
             title=title,
             xlabel=xlabel,
-            filepath=directory / filename
+            filepath=directory / filename,
         )

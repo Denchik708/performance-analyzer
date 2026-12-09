@@ -2,11 +2,14 @@ import asyncio
 import cProfile
 import pstats
 
+from analyzer.profiler import (
+    extract_profiles,
+    filter_project_functions,
+    get_top_functions,
+)
+from analyzer.reporter import save_profile_report
 from app.core.database import async_session
 from app.repositories.analytics import AnalyticsRepository
-
-from analyzer.profiler import extract_profiles, get_top_functions, filter_slow_functions, filter_project_functions
-from analyzer.reporter import save_profile_report
 
 
 async def run_analytics() -> None:
@@ -40,10 +43,7 @@ def main() -> None:
     for profile in get_top_functions(project_profiles, 10):
         print(profile)
 
-    save_profile_report(
-        project_profiles,
-        "reports/project_profile.json"
-    )
+    save_profile_report(project_profiles, "reports/project_profile.json")
 
 
 if __name__ == "__main__":

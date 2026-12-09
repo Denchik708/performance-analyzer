@@ -27,6 +27,3 @@ class UserRepository:
         query = select(User).order_by(User.id).limit(limit).offset(offset)
         result = await self.session.execute(query)
         return list(result.scalars().all())
-
-
-

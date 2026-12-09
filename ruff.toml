@@ -1,0 +1,25 @@
+target-version = "py313"
+line-length = 88
+
+exclude = [
+    ".venv",
+    ".git",
+    ".pytest_cache",
+    "htmlcov",
+    "reports",
+    "alembic/versions"
+]
+
+[lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I"
+]
+
+ignore = ["E501"]
+
+[format]
+quote-style = "double"
+indent-style = "space"

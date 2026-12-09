@@ -1,17 +1,17 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.exceptions import (
+    OrderNotFoundError,
+    ProductNotFoundError,
+    UserNotFoundError,
+)
+from app.models import Order
 from app.models.order import CheckStatus
 from app.repositories.order import OrderRepository
 from app.repositories.product import ProductRepository
 from app.repositories.user import UserRepository
 from app.schemas.order import OrderCreate
-from sqlalchemy.exc import IntegrityError
-
-from app.models import Order
-from app.core.exceptions import (
-    OrderNotFoundError,
-    UserNotFoundError,
-    ProductNotFoundError
-)
 
 
 class OrderService:
@@ -30,8 +30,12 @@ class OrderService:
             raise ProductNotFoundError
         total_price = product.price * data.quantity
         try:
-            order = await self.order_repository.create(user_id=user.id, product_id=product.id, quantity=data.quantity,
-                                              total_price=total_price)
+            order = await self.order_repository.create(
+                user_id=user.id,
+                product_id=product.id,
+                quantity=data.quantity,
+                total_price=total_price,
+            )
             await self.session.commit()
         except IntegrityError:
             await self.session.rollback()
@@ -44,7 +48,13 @@ class OrderService:
             raise OrderNotFoundError
         return order
 
-    async def get_orders(self, limit: int = 100, offset: int = 0, user_id: int | None = None,
-                         status: CheckStatus | None = None) -> list[Order]:
-        return await self.order_repository.get_all(limit=limit, offset=offset, user_id=user_id, status=status)
-
+    async def get_orders(
+        self,
+        limit: int = 100,
+        offset: int = 0,
+        user_id: int | None = None,
+        status: CheckStatus | None = None,
+    ) -> list[Order]:
+        return await self.order_repository.get_all(
+            limit=limit, offset=offset, user_id=user_id, status=status
+        )

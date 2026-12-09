@@ -7,7 +7,6 @@ ANALYTICS_QUERIES = {
         FROM orders
         WHERE status = 'completed'
     """,
-
     "get_top_products": """
         SELECT
             p.id AS product_id,
@@ -29,7 +28,6 @@ ANALYTICS_QUERIES = {
             ON p.id = top_products.product_id
         ORDER BY top_products.total_quantity DESC, p.id
     """,
-
     "get_top_users": """
         SELECT
             u.id AS user_id,
@@ -51,7 +49,6 @@ ANALYTICS_QUERIES = {
             ON u.id = top_users.user_id
         ORDER BY top_users.total_spent DESC, u.id
     """,
-
     "get_sales_by_category": """
         SELECT
             p.category,
@@ -63,7 +60,6 @@ ANALYTICS_QUERIES = {
         GROUP BY p.category
         ORDER BY total_revenue DESC
     """,
-
     "get_daily_sales": """
         SELECT
             DATE(created_at) AS date,
@@ -73,5 +69,5 @@ ANALYTICS_QUERIES = {
         WHERE status = 'completed'
         GROUP BY DATE(created_at)
         ORDER BY DATE(created_at)
-    """
+    """,
 }

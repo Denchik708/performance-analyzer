@@ -3,20 +3,24 @@
 
 # Python cache
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 
 # Environment variables
 .env
+.env.test
 
 # IDE
 .idea/
 .vscode/
 
-# Tests
+# Tests and coverage
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+
+# Ruff
+.ruff_cache/
 
 # Generated reports
 reports/

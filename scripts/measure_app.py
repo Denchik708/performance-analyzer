@@ -1,12 +1,12 @@
 import asyncio
 
+from analyzer.bottleneck_detector import detect_bottlenecks
+from analyzer.metrics import calculate_timing_stats
+from analyzer.reporter import save_bottleneck_report, save_timing_report
+from analyzer.timing import clear_timing_results, get_timing_results
 from app.core.database import async_session
 from app.repositories.analytics import AnalyticsRepository
-from analyzer.bottleneck_detector import detect_bottlenecks
-from analyzer.timing import get_timing_results, clear_timing_results
-from analyzer.metrics import calculate_timing_stats
-from analyzer.reporter import save_timing_report
-from analyzer.reporter import save_bottleneck_report
+
 
 async def run_measurements(iterations: int = 20) -> None:
     if iterations <= 0:
@@ -32,16 +32,14 @@ async def run_measurements(iterations: int = 20) -> None:
             await repository.get_sales_by_category()
             await repository.get_daily_sales()
 
+
 async def main() -> None:
     await run_measurements(iterations=20)
 
     results = get_timing_results()
     stats = calculate_timing_stats(results)
 
-    stats.sort(
-        key=lambda item: item.average_duration,
-        reverse=True
-    )
+    stats.sort(key=lambda item: item.average_duration, reverse=True)
 
     print("\n--- Function timing statistics ---")
 
@@ -68,10 +66,7 @@ async def main() -> None:
         print(f"Description: {bottleneck.description}")
         print(f"Recommendation: {bottleneck.recommendation}")
 
-    save_bottleneck_report(
-        bottlenecks,
-        "reports/bottleneck_report.json"
-    )
+    save_bottleneck_report(bottlenecks, "reports/bottleneck_report.json")
 
 
 if __name__ == "__main__":

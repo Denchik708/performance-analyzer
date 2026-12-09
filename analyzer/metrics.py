@@ -1,15 +1,18 @@
-import numpy as np
-from statistics import mean
-from analyzer.models import RequestResult, LoadTestResult
 from collections import defaultdict
-from analyzer.models import TimingResult, FunctionTimingStats
+from statistics import mean
+
+import numpy as np
+
+from analyzer.models import (
+    FunctionTimingStats,
+    LoadTestResult,
+    RequestResult,
+    TimingResult,
+)
 
 
 def calculate_metrics(
-    results: list[RequestResult],
-    url: str,
-    concurrency: int,
-    duration: float
+    results: list[RequestResult], url: str, concurrency: int, duration: float
 ) -> LoadTestResult:
 
     if not results:
@@ -21,9 +24,7 @@ def calculate_metrics(
     latencies = [result.latency for result in results]
 
     total_requests = len(results)
-    successful_requests = sum(
-        1 for result in results if result.success
-    )
+    successful_requests = sum(1 for result in results if result.success)
     failed_requests = total_requests - successful_requests
     error_rate = failed_requests / total_requests * 100
 
@@ -41,12 +42,11 @@ def calculate_metrics(
         p95=float(np.percentile(latencies, 95)),
         p99=float(np.percentile(latencies, 99)),
         duration=duration,
-        rps=total_requests / duration
+        rps=total_requests / duration,
     )
 
-def calculate_timing_stats(
-    results: list[TimingResult]
-) -> list[FunctionTimingStats]:
+
+def calculate_timing_stats(results: list[TimingResult]) -> list[FunctionTimingStats]:
 
     groups = defaultdict(list)
 
@@ -59,20 +59,20 @@ def calculate_timing_stats(
         durations = [result.duration for result in function_results]
 
         total_calls = len(function_results)
-        successful_calls = sum(
-            1 for result in function_results if result.success
-        )
+        successful_calls = sum(1 for result in function_results if result.success)
         failed_calls = total_calls - successful_calls
 
-        stats.append(FunctionTimingStats(
-            function_name=function_name,
-            total_calls=total_calls,
-            successful_calls=successful_calls,
-            failed_calls=failed_calls,
-            min_duration=min(durations),
-            max_duration=max(durations),
-            average_duration=mean(durations),
-            p95=float(np.percentile(durations, 95))
-        ))
+        stats.append(
+            FunctionTimingStats(
+                function_name=function_name,
+                total_calls=total_calls,
+                successful_calls=successful_calls,
+                failed_calls=failed_calls,
+                min_duration=min(durations),
+                max_duration=max(durations),
+                average_duration=mean(durations),
+                p95=float(np.percentile(durations, 95)),
+            )
+        )
 
     return stats

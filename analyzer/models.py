@@ -1,11 +1,13 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class RequestResult:
     latency: float
     status_code: int | None
     success: bool
     error: str | None = None
+
 
 @dataclass
 class LoadTestResult:
@@ -24,6 +26,7 @@ class LoadTestResult:
     duration: float
     rps: float
 
+
 @dataclass
 class FunctionProfile:
     filename: str
@@ -34,11 +37,13 @@ class FunctionProfile:
     total_time: float
     cumulative_time: float
 
+
 @dataclass
 class TimingResult:
     function_name: str
     duration: float
     success: bool
+
 
 @dataclass
 class FunctionTimingStats:
@@ -51,6 +56,7 @@ class FunctionTimingStats:
     average_duration: float
     p95: float
 
+
 @dataclass
 class Bottleneck:
     function_name: str
@@ -58,6 +64,7 @@ class Bottleneck:
     severity: str
     description: str
     recommendation: str
+
 
 @dataclass
 class QueryPlanNode:
@@ -94,6 +101,7 @@ class SQLBottleneck:
     description: str
     recommendation: str
 
+
 @dataclass
 class PerformanceIssue:
     source: str
@@ -116,6 +124,7 @@ class PerformanceReport:
     timing_stats: list[FunctionTimingStats]
     sql_results: list[QueryAnalysisResult]
     issues: list[PerformanceIssue]
+
 
 @dataclass
 class MetricComparison:

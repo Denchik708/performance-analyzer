@@ -1,56 +1,28 @@
 import argparse
 import asyncio
-
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
 
 from analyzer.models import PerformanceReport
-
 from analyzer.performance_analyzer import run_full_analysis
 from analyzer.report_generator import generate_all_reports
 
 
 def parse_args() -> argparse.Namespace:
 
-    parser = argparse.ArgumentParser(
-        description="Web Application Performance Analyzer"
-    )
+    parser = argparse.ArgumentParser(description="Web Application Performance Analyzer")
 
-    parser.add_argument(
-        "--base-url",
-        type=str,
-        default="http://127.0.0.1:8000"
-    )
+    parser.add_argument("--base-url", type=str, default="http://127.0.0.1:8000")
 
-    parser.add_argument(
-        "--count",
-        type=int,
-        default=100
-    )
+    parser.add_argument("--count", type=int, default=100)
 
-    parser.add_argument(
-        "--concurrency",
-        type=int,
-        default=10
-    )
+    parser.add_argument("--concurrency", type=int, default=10)
 
-    parser.add_argument(
-        "--timeout",
-        type=float,
-        default=5.0
-    )
+    parser.add_argument("--timeout", type=float, default=5.0)
 
-    parser.add_argument(
-        "--iterations",
-        type=int,
-        default=20
-    )
+    parser.add_argument("--iterations", type=int, default=20)
 
-    parser.add_argument(
-        "--output",
-        type=str,
-        default="reports"
-    )
+    parser.add_argument("--output", type=str, default="reports")
 
     return parser.parse_args()
 
@@ -79,9 +51,7 @@ def print_summary(report: PerformanceReport) -> None:
 
     for item in report.function_profiles:
         print(
-            f"{item.function_name} | "
-            f"Cumulative: "
-            f"{item.cumulative_time * 1000:.2f} ms"
+            f"{item.function_name} | Cumulative: {item.cumulative_time * 1000:.2f} ms"
         )
 
     print("\n--- Python timing results ---")
@@ -96,27 +66,18 @@ def print_summary(report: PerformanceReport) -> None:
     print("\n--- SQL results ---")
 
     for result in report.sql_results:
-        print(
-            f"{result.query_name} | "
-            f"Execution: {result.execution_time:.2f} ms"
-        )
+        print(f"{result.query_name} | Execution: {result.execution_time:.2f} ms")
 
     print("\n--- Detected bottlenecks ---")
 
     print(f"Total issues: {len(report.issues)}")
 
     for severity in ("high", "medium", "low"):
-        count = sum(
-            1 for issue in report.issues
-            if issue.severity == severity
-        )
+        count = sum(1 for issue in report.issues if issue.severity == severity)
         print(f"{severity.upper()}: {count}")
 
     for issue in report.issues:
-        print(
-            f"\n[{issue.severity.upper()}] "
-            f"[{issue.source}] {issue.target}"
-        )
+        print(f"\n[{issue.severity.upper()}] [{issue.source}] {issue.target}")
 
         print(f"Issue: {issue.issue_type}")
         print(f"Description: {issue.description}")
@@ -132,30 +93,20 @@ async def main() -> None:
         count=args.count,
         concurrency=args.concurrency,
         timeout=args.timeout,
-        iterations=args.iterations
+        iterations=args.iterations,
     )
 
     print_summary(report)
 
-    timestamp = datetime.now(timezone.utc).strftime(
-        "%Y%m%d_%H%M%S_%f"
-    )
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
 
-    output_directory = Path(args.output) / (
-        f"report_{timestamp}"
-    )
+    output_directory = Path(args.output) / (f"report_{timestamp}")
 
-    generate_all_reports(
-        report,
-        str(output_directory)
-    )
+    generate_all_reports(report, str(output_directory))
 
     print("\n--- Generated reports ---")
 
-    print(
-        f"JSON: "
-        f"{output_directory / 'performance_report.json'}"
-    )
+    print(f"JSON: {output_directory / 'performance_report.json'}")
 
     print(f"CSV: {output_directory / 'csv'}")
     print(f"Charts: {output_directory / 'charts'}")

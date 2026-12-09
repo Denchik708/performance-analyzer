@@ -1,94 +1,51 @@
 import json
-
-from pathlib import Path
-from dataclasses import asdict, fields
 from collections import Counter
+from dataclasses import asdict, fields
 from html import escape
+from pathlib import Path
 from statistics import median
 from urllib.parse import urlsplit
 
 import pandas as pd
 
-from analyzer.models import (
-    MetricComparison,
-    PerformanceReport
-)
-
-from analyzer.comparison_visualizer import (
-    generate_comparison_charts
-)
+from analyzer.comparison_visualizer import generate_comparison_charts
+from analyzer.models import MetricComparison, PerformanceReport
 
 
 def generate_comparison_report(
     comparisons: list[MetricComparison],
     before_reports: list[PerformanceReport],
     after_reports: list[PerformanceReport],
-    output_dir: str
+    output_dir: str,
 ) -> None:
 
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
 
-    data = [
-        asdict(item) for item in comparisons
-    ]
+    data = [asdict(item) for item in comparisons]
 
-    with (directory / "comparison.json").open(
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        json.dump(
-            data,
-            file,
-            indent=4,
-            ensure_ascii=False
-        )
+    with (directory / "comparison.json").open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4, ensure_ascii=False)
 
     pd.DataFrame(
-        data,
-        columns=[
-            field.name
-            for field in fields(MetricComparison)
-        ]
-    ).to_csv(
-        directory / "comparison.csv",
-        index=False,
-        encoding="utf-8-sig"
-    )
+        data, columns=[field.name for field in fields(MetricComparison)]
+    ).to_csv(directory / "comparison.csv", index=False, encoding="utf-8-sig")
 
-    generate_comparison_charts(
-        comparisons,
-        str(directory / "charts")
-    )
+    generate_comparison_charts(comparisons, str(directory / "charts"))
 
-    statuses = Counter(
-        item.status for item in comparisons
-    )
+    statuses = Counter(item.status for item in comparisons)
 
-    before_issues = median(
-        len(report.issues)
-        for report in before_reports
-    )
+    before_issues = median(len(report.issues) for report in before_reports)
 
-    after_issues = median(
-        len(report.issues)
-        for report in after_reports
-    )
+    after_issues = median(len(report.issues) for report in after_reports)
 
     before_high = median(
-        sum(
-            issue.severity == "high"
-            for issue in report.issues
-        )
+        sum(issue.severity == "high" for issue in report.issues)
         for report in before_reports
     )
 
     after_high = median(
-        sum(
-            issue.severity == "high"
-            for issue in report.issues
-        )
+        sum(issue.severity == "high" for issue in report.issues)
         for report in after_reports
     )
 
@@ -97,15 +54,10 @@ def generate_comparison_report(
         rows = []
 
         for item in comparisons:
-
             if item.source != source:
                 continue
 
-            target = (
-                urlsplit(item.target).path
-                if source == "HTTP"
-                else item.target
-            )
+            target = urlsplit(item.target).path if source == "HTTP" else item.target
 
             improvement = (
                 f"{item.improvement_percent:+.2f}%"
@@ -410,7 +362,4 @@ def generate_comparison_report(
 </html>
 """
 
-    (directory / "comparison.html").write_text(
-        html,
-        encoding="utf-8"
-    )
+    (directory / "comparison.html").write_text(html, encoding="utf-8")

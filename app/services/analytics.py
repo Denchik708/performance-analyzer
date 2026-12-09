@@ -1,7 +1,13 @@
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.repositories.analytics import AnalyticsRepository
-from app.schemas.analytics import (TopProductResponse, TopUserResponse, SalesByCategoryResponse,
-                                   DailySalesResponse, SummaryResponse)
+from app.schemas.analytics import (
+    DailySalesResponse,
+    SalesByCategoryResponse,
+    SummaryResponse,
+    TopProductResponse,
+    TopUserResponse,
+)
 
 
 class AnalyticsService:
@@ -26,7 +32,9 @@ class AnalyticsService:
 
     async def get_sales_by_category(self) -> list[SalesByCategoryResponse]:
         sales_by_category = await self.repository.get_sales_by_category()
-        result = [SalesByCategoryResponse.model_validate(row) for row in sales_by_category]
+        result = [
+            SalesByCategoryResponse.model_validate(row) for row in sales_by_category
+        ]
         return result
 
     async def get_daily_sales(self) -> list[DailySalesResponse]:

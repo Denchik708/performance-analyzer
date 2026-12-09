@@ -1,9 +1,10 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.models import User
+
 from app.core.exceptions import UserAlreadyExistsError, UserNotFoundError
+from app.models import User
 from app.repositories.user import UserRepository
 from app.schemas.user import UserCreate
-from sqlalchemy.exc import IntegrityError
 
 
 class UserService:
@@ -36,8 +37,3 @@ class UserService:
     async def get_users(self, limit: int = 100, offset: int = 0) -> list[User]:
         users = await self.repository.get_all(limit, offset)
         return users
-
-
-
-
-
