@@ -8,6 +8,7 @@ __pycache__/
 # Environment variables
 .env
 .env.test
+.env.docker
 
 # IDE
 .idea/

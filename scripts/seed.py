@@ -145,8 +145,10 @@ async def seed_orders(
         print(f"Orders created: {start + current_batch_size}/{count}")
 
 
-async def main() -> None:
+async def main():
     async with async_session() as session:
+        await seed_users(session, count=100000)
+        await seed_products(session, count=10000)
         await seed_orders(session, count=500000)
 
 
