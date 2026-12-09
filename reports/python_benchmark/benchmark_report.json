@@ -1,0 +1,46 @@
+{
+    "metrics": [
+        {
+            "function_name": "count_orders_slow",
+            "total_calls": 10,
+            "successful_calls": 10,
+            "failed_calls": 0,
+            "min_duration": 1479.2087999994692,
+            "max_duration": 2115.61569999958,
+            "average_duration": 1695.973259999937,
+            "p95": 2093.1867999998303
+        },
+        {
+            "function_name": "count_orders_fast",
+            "total_calls": 10,
+            "successful_calls": 10,
+            "failed_calls": 0,
+            "min_duration": 3.0070000002524466,
+            "max_duration": 3.2424000000901287,
+            "average_duration": 3.100070000073174,
+            "p95": 3.2207549998020113
+        }
+    ],
+    "bottlenecks": [
+        {
+            "function_name": "count_orders_slow",
+            "issue_type": "slow_function",
+            "severity": "high",
+            "description": "Average duration is 1695.97 ms (threshold: 300.0 ms)",
+            "recommendation": "Analyze function logic, database queries and execution plans."
+        },
+        {
+            "function_name": "count_orders_slow",
+            "issue_type": "high_latency",
+            "severity": "medium",
+            "description": "P95 is 2093.19 ms (threshold: 200.0 ms)",
+            "recommendation": "Investigate slow executions and database or resource contention."
+        }
+    ],
+    "optimization": {
+        "before_ms": 1695.973259999937,
+        "after_ms": 3.100070000073174,
+        "speedup": 547.0757950497587,
+        "improvement_percent": 99.81720997180857
+    }
+}

@@ -1,0 +1,552 @@
+[
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/users/",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 99.87465500009421,
+        "after": 83.80793699992864,
+        "improvement_percent": 16.086882102521816,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/users/",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 134.47044999984425,
+        "after": 100.07125999982225,
+        "improvement_percent": 25.58122620996795,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/users/",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 290.18482600067745,
+        "after": 158.57477200002904,
+        "improvement_percent": 45.35387181145756,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/users/",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 94.33943574254461,
+        "after": 111.01010425074224,
+        "improvement_percent": 17.67094362710885,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/users/",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/products/",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 62.004379000063636,
+        "after": 41.879714999995485,
+        "improvement_percent": 32.45684308853008,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/products/",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 143.62896499987983,
+        "after": 61.07124500022103,
+        "improvement_percent": 57.47985442889452,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/products/",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 158.72063899969422,
+        "after": 103.19898500027193,
+        "improvement_percent": 34.98073996509631,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/products/",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 155.31949063901862,
+        "after": 225.56804801537285,
+        "improvement_percent": 45.22842373956814,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/products/",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/orders/",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 57.232579000028636,
+        "after": 39.91335300011997,
+        "improvement_percent": 30.26113151374849,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/orders/",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 107.94914999978573,
+        "after": 53.143089999957695,
+        "improvement_percent": 50.77025618074512,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/orders/",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 124.12268500065694,
+        "after": 85.82608900100291,
+        "improvement_percent": 30.85382498731101,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/orders/",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 164.60964961527554,
+        "after": 238.96906832172502,
+        "improvement_percent": 45.17318327342398,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/orders/",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/summary",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 513.0777630000375,
+        "after": 303.20139300001756,
+        "improvement_percent": 40.90537246690315,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/summary",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 1683.7606600000058,
+        "after": 482.124444999954,
+        "improvement_percent": 71.36621276090675,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/summary",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 2134.8342630002126,
+        "after": 644.120422000342,
+        "improvement_percent": 69.82808299623595,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/summary",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 19.057635740965537,
+        "after": 32.172861438533076,
+        "improvement_percent": 68.81874475843595,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/summary",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-products",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 1009.4383120001658,
+        "after": 567.740203999947,
+        "improvement_percent": 43.75682027810197,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-products",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 1497.2826999999595,
+        "after": 866.5263550004056,
+        "improvement_percent": 42.12673698825018,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-products",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 1838.2062970008528,
+        "after": 948.7085700004369,
+        "improvement_percent": 48.389439664725685,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-products",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 9.540432591834877,
+        "after": 17.247400139838586,
+        "improvement_percent": 80.78216028274935,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-products",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-users",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 1253.9877259999412,
+        "after": 833.588561000106,
+        "improvement_percent": 33.524982444673064,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-users",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 1638.5039050011983,
+        "after": 1126.9186899989108,
+        "improvement_percent": 31.22270343334417,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-users",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 1729.0438580004595,
+        "after": 1341.6284690000796,
+        "improvement_percent": 22.406336728115374,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-users",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 7.776985121530181,
+        "after": 11.653990504657123,
+        "improvement_percent": 49.85229266279105,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/top-users",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/sales-by-category",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 806.5931049999563,
+        "after": 714.6280240001397,
+        "improvement_percent": 11.401669618762925,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/sales-by-category",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 1444.6213349987372,
+        "after": 1042.8916350007055,
+        "improvement_percent": 27.80865063150842,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/sales-by-category",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 1681.400531000655,
+        "after": 1237.7374300001616,
+        "improvement_percent": 26.386520809319325,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/sales-by-category",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 12.119898911798964,
+        "after": 13.650098613770306,
+        "improvement_percent": 12.625515386779846,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/sales-by-category",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/daily-sales",
+        "metric": "average_latency",
+        "unit": "ms",
+        "before": 787.5587909999194,
+        "after": 716.7591260000336,
+        "improvement_percent": 8.989762517918882,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/daily-sales",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 1066.4186849986436,
+        "after": 976.8518399999266,
+        "improvement_percent": 8.39884430558631,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/daily-sales",
+        "metric": "p99",
+        "unit": "ms",
+        "before": 1180.5933840016226,
+        "after": 1129.0842880007042,
+        "improvement_percent": 4.362983623229213,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/daily-sales",
+        "metric": "rps",
+        "unit": "req/s",
+        "before": 12.308581403867336,
+        "after": 13.678767068160157,
+        "improvement_percent": 11.131954360413223,
+        "status": "improved"
+    },
+    {
+        "source": "HTTP",
+        "target": "http://127.0.0.1:8000/analytics/daily-sales",
+        "metric": "error_rate",
+        "unit": "%",
+        "before": 0.0,
+        "after": 0.0,
+        "improvement_percent": 0.0,
+        "status": "unchanged"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_top_users",
+        "metric": "average_duration",
+        "unit": "ms",
+        "before": 426.4883599999848,
+        "after": 226.03804499985927,
+        "improvement_percent": 47.00018424890487,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_top_users",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 448.21287499989927,
+        "after": 251.32429999885068,
+        "improvement_percent": 43.92746973212066,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_daily_sales",
+        "metric": "average_duration",
+        "unit": "ms",
+        "before": 220.6040800001574,
+        "after": 203.47096999994392,
+        "improvement_percent": 7.76645200768783,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_daily_sales",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 241.47553000011612,
+        "after": 228.6405700004252,
+        "improvement_percent": 5.315221794806595,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_top_products",
+        "metric": "average_duration",
+        "unit": "ms",
+        "before": 159.57096500033003,
+        "after": 111.75730000013573,
+        "improvement_percent": 29.963887853968558,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_top_products",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 174.6996000008039,
+        "after": 127.3172499994871,
+        "improvement_percent": 27.122185741180154,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_sales_by_category",
+        "metric": "average_duration",
+        "unit": "ms",
+        "before": 115.39595999993253,
+        "after": 100.07543000010628,
+        "improvement_percent": 13.276487322290317,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_sales_by_category",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 140.68573499916965,
+        "after": 132.6422949989137,
+        "improvement_percent": 5.7173102875735164,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_summary",
+        "metric": "average_duration",
+        "unit": "ms",
+        "before": 77.79539000002842,
+        "after": 72.05446999987544,
+        "improvement_percent": 7.379511819596103,
+        "status": "improved"
+    },
+    {
+        "source": "Python",
+        "target": "AnalyticsRepository.get_summary",
+        "metric": "p95",
+        "unit": "ms",
+        "before": 137.92057499967996,
+        "after": 130.8754650008268,
+        "improvement_percent": 5.10809210218961,
+        "status": "improved"
+    },
+    {
+        "source": "SQL",
+        "target": "get_summary",
+        "metric": "execution_time",
+        "unit": "ms",
+        "before": 63.387,
+        "after": 48.764,
+        "improvement_percent": 23.0693990881411,
+        "status": "improved"
+    },
+    {
+        "source": "SQL",
+        "target": "get_top_products",
+        "metric": "execution_time",
+        "unit": "ms",
+        "before": 198.868,
+        "after": 127.361,
+        "improvement_percent": 35.957016714604656,
+        "status": "improved"
+    },
+    {
+        "source": "SQL",
+        "target": "get_top_users",
+        "metric": "execution_time",
+        "unit": "ms",
+        "before": 478.701,
+        "after": 264.947,
+        "improvement_percent": 44.65292531246018,
+        "status": "improved"
+    },
+    {
+        "source": "SQL",
+        "target": "get_sales_by_category",
+        "metric": "execution_time",
+        "unit": "ms",
+        "before": 135.063,
+        "after": 92.066,
+        "improvement_percent": 31.834773402042003,
+        "status": "improved"
+    },
+    {
+        "source": "SQL",
+        "target": "get_daily_sales",
+        "metric": "execution_time",
+        "unit": "ms",
+        "before": 248.198,
+        "after": 265.131,
+        "improvement_percent": -6.822375683929752,
+        "status": "degraded"
+    }
+]

@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Performance Optimization Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1440px;
+            padding: 40px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 36px;
+            letter-spacing: -1.5px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 23px;
+        }
+
+        .subtitle {
+            color: #86868b;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8e8ed;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            min-width: 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+
+        .metrics .card {
+            margin-bottom: 0;
+        }
+
+        .label {
+            font-size: 14px;
+            color: #86868b;
+            margin-bottom: 12px;
+        }
+
+        .value {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .charts img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        th {
+            background: #f5f5f7;
+            color: #6e6e73;
+            white-space: nowrap;
+        }
+
+        td:nth-child(n+3) {
+            white-space: nowrap;
+        }
+
+        .improved {
+            color: #248a3d;
+            font-weight: 600;
+        }
+
+        .degraded {
+            color: #d70015;
+            font-weight: 600;
+        }
+
+        .unchanged {
+            color: #86868b;
+        }
+
+        footer {
+            text-align: center;
+            color: #86868b;
+            padding: 24px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                padding: 20px;
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Performance Optimization Report</h1>
+
+    <div class="subtitle">
+        Comparative performance analysis<br>
+        Before experiments: 3<br>
+        After experiments: 3<br>
+        Aggregation method: median across experiments<br>
+        Requests per endpoint:
+            100<br>
+        Concurrency: 10<br>
+        Python iterations: 20<br>
+        Positive improvement means better performance.
+    </div>
+
+    <div class="metrics">
+
+        <div class="card">
+            <div class="label">Improved Metrics</div>
+            <div class="value improved">
+                46
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="label">Degraded Metrics</div>
+            <div class="value degraded">
+                1
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="label">Unchanged Metrics</div>
+            <div class="value unchanged">
+                8
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="label">Issues: Before / After</div>
+            <div class="value">
+                24 / 20
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="label">High Severity: Before / After</div>
+            <div class="value">
+                8 / 6
+            </div>
+        </div>
+
+    </div>
+
+    <div class="charts">
+
+        <div class="card">
+            <img src="charts/http_latency_comparison.png"
+                 alt="HTTP latency comparison">
+        </div>
+
+        <div class="card">
+            <img src="charts/http_p95_comparison.png"
+                 alt="HTTP P95 comparison">
+        </div>
+
+        <div class="card">
+            <img src="charts/http_rps_comparison.png"
+                 alt="HTTP throughput comparison">
+        </div>
+
+        <div class="card">
+            <img src="charts/python_comparison.png"
+                 alt="Python execution comparison">
+        </div>
+
+        <div class="card">
+            <img src="charts/sql_comparison.png"
+                 alt="SQL execution comparison">
+        </div>
+
+    </div>
+
+    
+        <section class="card">
+            <h2>HTTP Performance Comparison</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Target</th>
+                            <th>Metric</th>
+                            <th>Before</th>
+                            <th>After</th>
+                            <th>Unit</th>
+                            <th>Improvement</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>/users/</td>
+                    <td>average_latency</td>
+                    <td>99.87</td>
+                    <td>83.81</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +16.09%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/users/</td>
+                    <td>p95</td>
+                    <td>134.47</td>
+                    <td>100.07</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +25.58%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/users/</td>
+                    <td>p99</td>
+                    <td>290.18</td>
+                    <td>158.57</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +45.35%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/users/</td>
+                    <td>rps</td>
+                    <td>94.34</td>
+                    <td>111.01</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +17.67%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/users/</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/products/</td>
+                    <td>average_latency</td>
+                    <td>62.00</td>
+                    <td>41.88</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +32.46%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/products/</td>
+                    <td>p95</td>
+                    <td>143.63</td>
+                    <td>61.07</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +57.48%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/products/</td>
+                    <td>p99</td>
+                    <td>158.72</td>
+                    <td>103.20</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +34.98%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/products/</td>
+                    <td>rps</td>
+                    <td>155.32</td>
+                    <td>225.57</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +45.23%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/products/</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/orders/</td>
+                    <td>average_latency</td>
+                    <td>57.23</td>
+                    <td>39.91</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +30.26%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/orders/</td>
+                    <td>p95</td>
+                    <td>107.95</td>
+                    <td>53.14</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +50.77%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/orders/</td>
+                    <td>p99</td>
+                    <td>124.12</td>
+                    <td>85.83</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +30.85%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/orders/</td>
+                    <td>rps</td>
+                    <td>164.61</td>
+                    <td>238.97</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +45.17%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/orders/</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/summary</td>
+                    <td>average_latency</td>
+                    <td>513.08</td>
+                    <td>303.20</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +40.91%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/summary</td>
+                    <td>p95</td>
+                    <td>1683.76</td>
+                    <td>482.12</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +71.37%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/summary</td>
+                    <td>p99</td>
+                    <td>2134.83</td>
+                    <td>644.12</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +69.83%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/summary</td>
+                    <td>rps</td>
+                    <td>19.06</td>
+                    <td>32.17</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +68.82%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/summary</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-products</td>
+                    <td>average_latency</td>
+                    <td>1009.44</td>
+                    <td>567.74</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +43.76%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-products</td>
+                    <td>p95</td>
+                    <td>1497.28</td>
+                    <td>866.53</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +42.13%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-products</td>
+                    <td>p99</td>
+                    <td>1838.21</td>
+                    <td>948.71</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +48.39%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-products</td>
+                    <td>rps</td>
+                    <td>9.54</td>
+                    <td>17.25</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +80.78%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-products</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-users</td>
+                    <td>average_latency</td>
+                    <td>1253.99</td>
+                    <td>833.59</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +33.52%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-users</td>
+                    <td>p95</td>
+                    <td>1638.50</td>
+                    <td>1126.92</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +31.22%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-users</td>
+                    <td>p99</td>
+                    <td>1729.04</td>
+                    <td>1341.63</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +22.41%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-users</td>
+                    <td>rps</td>
+                    <td>7.78</td>
+                    <td>11.65</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +49.85%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/top-users</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/sales-by-category</td>
+                    <td>average_latency</td>
+                    <td>806.59</td>
+                    <td>714.63</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +11.40%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/sales-by-category</td>
+                    <td>p95</td>
+                    <td>1444.62</td>
+                    <td>1042.89</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +27.81%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/sales-by-category</td>
+                    <td>p99</td>
+                    <td>1681.40</td>
+                    <td>1237.74</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +26.39%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/sales-by-category</td>
+                    <td>rps</td>
+                    <td>12.12</td>
+                    <td>13.65</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +12.63%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/sales-by-category</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/daily-sales</td>
+                    <td>average_latency</td>
+                    <td>787.56</td>
+                    <td>716.76</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +8.99%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/daily-sales</td>
+                    <td>p95</td>
+                    <td>1066.42</td>
+                    <td>976.85</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +8.40%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/daily-sales</td>
+                    <td>p99</td>
+                    <td>1180.59</td>
+                    <td>1129.08</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +4.36%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/daily-sales</td>
+                    <td>rps</td>
+                    <td>12.31</td>
+                    <td>13.68</td>
+                    <td>req/s</td>
+                    <td class="improved">
+                        +11.13%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>/analytics/daily-sales</td>
+                    <td>error_rate</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>%</td>
+                    <td class="unchanged">
+                        +0.00%
+                    </td>
+                    <td class="unchanged">
+                        UNCHANGED
+                    </td>
+                </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+
+    
+        <section class="card">
+            <h2>Python Performance Comparison</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Target</th>
+                            <th>Metric</th>
+                            <th>Before</th>
+                            <th>After</th>
+                            <th>Unit</th>
+                            <th>Improvement</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>AnalyticsRepository.get_top_users</td>
+                    <td>average_duration</td>
+                    <td>426.49</td>
+                    <td>226.04</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +47.00%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_top_users</td>
+                    <td>p95</td>
+                    <td>448.21</td>
+                    <td>251.32</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +43.93%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_daily_sales</td>
+                    <td>average_duration</td>
+                    <td>220.60</td>
+                    <td>203.47</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +7.77%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_daily_sales</td>
+                    <td>p95</td>
+                    <td>241.48</td>
+                    <td>228.64</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +5.32%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_top_products</td>
+                    <td>average_duration</td>
+                    <td>159.57</td>
+                    <td>111.76</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +29.96%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_top_products</td>
+                    <td>p95</td>
+                    <td>174.70</td>
+                    <td>127.32</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +27.12%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_sales_by_category</td>
+                    <td>average_duration</td>
+                    <td>115.40</td>
+                    <td>100.08</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +13.28%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_sales_by_category</td>
+                    <td>p95</td>
+                    <td>140.69</td>
+                    <td>132.64</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +5.72%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_summary</td>
+                    <td>average_duration</td>
+                    <td>77.80</td>
+                    <td>72.05</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +7.38%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>AnalyticsRepository.get_summary</td>
+                    <td>p95</td>
+                    <td>137.92</td>
+                    <td>130.88</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +5.11%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+
+    
+        <section class="card">
+            <h2>SQL Performance Comparison</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Target</th>
+                            <th>Metric</th>
+                            <th>Before</th>
+                            <th>After</th>
+                            <th>Unit</th>
+                            <th>Improvement</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>get_summary</td>
+                    <td>execution_time</td>
+                    <td>63.39</td>
+                    <td>48.76</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +23.07%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>get_top_products</td>
+                    <td>execution_time</td>
+                    <td>198.87</td>
+                    <td>127.36</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +35.96%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>get_top_users</td>
+                    <td>execution_time</td>
+                    <td>478.70</td>
+                    <td>264.95</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +44.65%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>get_sales_by_category</td>
+                    <td>execution_time</td>
+                    <td>135.06</td>
+                    <td>92.07</td>
+                    <td>ms</td>
+                    <td class="improved">
+                        +31.83%
+                    </td>
+                    <td class="improved">
+                        IMPROVED
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td>get_daily_sales</td>
+                    <td>execution_time</td>
+                    <td>248.20</td>
+                    <td>265.13</td>
+                    <td>ms</td>
+                    <td class="degraded">
+                        -6.82%
+                    </td>
+                    <td class="degraded">
+                        DEGRADED
+                    </td>
+                </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+
+    <footer>
+        Automated Web Application Performance Analyzer
+        &copy; 2026
+    </footer>
+
+</div>
+</body>
+</html>

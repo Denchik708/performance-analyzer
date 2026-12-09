@@ -1,0 +1,3 @@
+function_name,issue_type,severity,description,recommendation
+count_orders_slow,slow_function,high,Average duration is 1695.97 ms (threshold: 300.0 ms),"Analyze function logic, database queries and execution plans."
+count_orders_slow,high_latency,medium,P95 is 2093.19 ms (threshold: 200.0 ms),Investigate slow executions and database or resource contention.
