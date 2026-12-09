@@ -4,7 +4,6 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
-
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 
@@ -16,9 +15,7 @@ class Settings(BaseSettings):
     DB_PASSWORD: str
 
     model_config = SettingsConfigDict(
-        env_file=BASE_DIR / ".env",
-        env_file_encoding="utf-8",
-        extra="ignore"
+        env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
     )
 
     @property
@@ -29,7 +26,7 @@ class Settings(BaseSettings):
             password=self.DB_PASSWORD,
             host=self.DB_HOST,
             port=self.DB_PORT,
-            database=self.DB_NAME
+            database=self.DB_NAME,
         ).render_as_string(hide_password=False)
 
 
